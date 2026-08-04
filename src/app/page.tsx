@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { CaseTeasers } from "@/components/sections/CaseTeasers";
 import { CTASection } from "@/components/sections/CTASection";
 import { HeroHome } from "@/components/sections/HeroHome";
 import { PainPoints } from "@/components/sections/PainPoints";
 import { StatementSection } from "@/components/sections/StatementSection";
 import { ThemeTeasers } from "@/components/sections/ThemeTeasers";
 import { TwoNetworks } from "@/components/sections/TwoNetworks";
+import { cases, casesTeaser } from "@/content/cases";
 import {
   homeClosingCta,
   homeHero,
@@ -42,6 +44,14 @@ export default function Home() {
       />
 
       <PainPoints title={homePainPoints.title} intro={homePainPoints.intro} items={homePainPoints.items} />
+
+      <CaseTeasers
+        eyebrow={casesTeaser.eyebrow}
+        title={casesTeaser.title}
+        description={casesTeaser.description}
+        items={cases.slice(0, 2)}
+        cta={casesTeaser.cta}
+      />
 
       <CTASection
         eyebrow={homeClosingCta.eyebrow}

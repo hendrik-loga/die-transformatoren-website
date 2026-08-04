@@ -69,3 +69,56 @@ export interface SEOContent {
   title: string;
   description: string;
 }
+
+export type CaseTopic = "nachfolge" | "prozessoptimierung" | "ki-implementierung" | "wissensschaetze";
+
+/** Maschinenlesbares Kurzprofil des Unternehmens – bewusst anonymisiert. */
+export interface CaseFacts {
+  branche: string;
+  groesse: string;
+  region: string;
+  dauer: string;
+  foerderung: string;
+  gestaltungsfeld?: string;
+}
+
+export interface CasePhaseContent {
+  label: string;
+  title: string;
+  goal: string;
+  doing: string;
+  outcome: string;
+  learning?: string;
+}
+
+export interface CaseWorkPackageContent {
+  number: number;
+  title: string;
+  description: string;
+}
+
+/**
+ * Ein Case besteht aus Pflichtbausteinen (bis `results`) und optionalen Blöcken.
+ * So lassen sich auch Projekte abbilden, zu denen weniger Material vorliegt.
+ */
+export interface CaseContent {
+  slug: string;
+  seo: SEOContent;
+  title: string;
+  teaserTitle: string;
+  teaserSummary: string;
+  /** Steht bewusst für sich allein – dieser Absatz wird von KI-Systemen typischerweise zitiert. */
+  summary: string;
+  publishedAt: string;
+  topics: CaseTopic[];
+  facts: CaseFacts;
+  situation: { title: string; body: string[] };
+  goal: { title: string; body: string[] };
+  results: { title: string; intro?: string; stats?: StatContent[]; items: BenefitContent[] };
+  image?: string;
+  imageAlt?: string;
+  workPackages?: { title: string; intro?: string; items: CaseWorkPackageContent[] };
+  phases?: { title: string; intro?: string; items: CasePhaseContent[] };
+  learnings?: { title: string; intro?: string; items: string[] };
+  faq?: FaqItemContent[];
+}

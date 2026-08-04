@@ -1,5 +1,7 @@
 import type { CTAContent, NavLink, SEOContent } from "./types";
 
+export const siteUrl = "https://www.die-transformatoren.de";
+
 export const site = {
   name: "Die Transformatoren",
   tagline: "Das Coach-Netzwerk für die Transformation des Mittelstands",
@@ -10,6 +12,7 @@ export const site = {
 export const primaryNav: NavLink[] = [
   { label: "Start", href: "/" },
   { label: "Angebot", href: "/angebot" },
+  { label: "Cases", href: "/cases" },
   { label: "INQA-Förderung", href: "/inqa-foerderung" },
   { label: "Über uns", href: "/ueber-uns" },
   { label: "Kontakt", href: "/kontakt" },

@@ -4,6 +4,7 @@ import { OfferSection } from "@/components/sections/OfferSection";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getCasesByTopic } from "@/content/cases";
 import {
   angebotCta,
   angebotDigitalIntro,
@@ -26,7 +27,7 @@ export default function AngebotPage() {
     <>
       <PageHero {...angebotHero} />
 
-      <OfferSection content={angebotNachfolge} />
+      <OfferSection content={angebotNachfolge} relatedCases={getCasesByTopic("nachfolge")} />
 
       <Section tone="raised" className="pb-0">
         <div id={angebotDigitalIntro.id} className="scroll-mt-28">
@@ -38,9 +39,17 @@ export default function AngebotPage() {
         </div>
       </Section>
 
-      <OfferSection content={angebotProzesse} tone="raised" />
-      <OfferSection content={angebotKi} />
-      <OfferSection content={angebotWissen} tone="raised" />
+      <OfferSection
+        content={angebotProzesse}
+        tone="raised"
+        relatedCases={getCasesByTopic("prozessoptimierung")}
+      />
+      <OfferSection content={angebotKi} relatedCases={getCasesByTopic("ki-implementierung")} />
+      <OfferSection
+        content={angebotWissen}
+        tone="raised"
+        relatedCases={getCasesByTopic("wissensschaetze")}
+      />
 
       <CTASection
         eyebrow={angebotCta.eyebrow}
