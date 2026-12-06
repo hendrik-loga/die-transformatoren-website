@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:design",
+    "check:design": "node scripts/design-check/run.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
