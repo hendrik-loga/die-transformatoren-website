@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero v14 – Das T-Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#07090d;color:#EDF0F2;font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.scroller{height:420vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,240,242,.55);transition:opacity .4s;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint i{display:block;width:1px;height:34px;background:linear-gradient(rgba(237,240,242,.6),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ui{position:absolute;inset:0;pointer-events:none;color:#0B1016}
+.bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:28px;padding:26px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand svg{width:22px;height:22px}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500}
+.nav span,.brand,.cta,.headline span,.sub{opacity:0;transform:translateY(14px)}
+.cta{border-radius:999px;background:#0B1016;color:#EDF0F2;font-size:13.5px;font-weight:600;padding:10px 18px}
+.headline{position:absolute;left:40px;right:40px;bottom:15vh;font-size:clamp(44px,8.2vw,124px);font-weight:300;letter-spacing:-.05em;line-height:.95}
+.headline span{display:inline-block}
+.sub{position:absolute;left:42px;bottom:9vh;font-size:13px;color:#4c5661;letter-spacing:.02em}
+.tag{position:absolute;right:16px;bottom:12px;font-size:11px;color:rgba(11,16,22,.45);opacity:0}
+.after{background:#EDF0F2;color:#0B1016;padding:90px 40px 120px}
+.after .in{max-width:1100px;margin:0 auto}
+.after h2{font-size:30px;font-weight:300;letter-spacing:-.03em;margin:0 0 26px}
+.after h2 b{font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cols div{border-top:2px solid #0B1016;padding-top:12px;font-size:14.5px;line-height:1.55;color:#36404b}
+.cols b{display:block;color:#0B1016;margin-bottom:4px}
+.replay{position:absolute;right:20px;top:20px;pointer-events:auto;border:0;border-radius:999px;padding:8px 14px;font:600 12px "Plus Jakarta Sans",sans-serif;background:rgba(237,240,242,.12);color:#EDF0F2;cursor:pointer;backdrop-filter:blur(6px)}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="scroller" id="scroller">
+  <div class="sticky" id="sticky">
+    <canvas id="c"></canvas>
+    <div class="ui" id="ui">
+      <div class="bar">
+        <div class="brand"><svg viewBox="14 22 72 76" fill="currentColor"><path d="M26 24H74L84.4 42H64V96H36V42H15.6Z"/></svg>Die Transformatoren</div>
+        <div class="nav"><span>Haltung</span><span>Leistungen</span><span>Projekte</span><span>Team</span></div>
+        <div class="cta">Gespräch vereinbaren</div>
+      </div>
+      <div class="headline"><span>Die</span> <span>Transformatoren</span></div>
+      <div class="sub">Scrollen Sie weiter</div>
+      <div class="tag" id="tag">Menüpunkte und Texte sind Platzhalter</div>
+    </div>
+    <div id="nofile" style="position:absolute;inset:0;display:none;place-items:center;text-align:center;font-size:15px;line-height:1.6;color:#AAB4BE;padding:40px">Diese Seite braucht den lokalen Server.<br>Bitte öffnen: <b style="color:#EDF0F2">http://127.0.0.1:8765/hero-v14.html</b></div>
+    <div class="hint" id="hint">Scrollen<i></i></div>
+    <button class="replay" id="replay">Portal neu erscheinen lassen</button>
+  </div>
+</div>
+<section class="after"><div class="in">
+  <h2>Hero v14 · <b>Das T als Portal</b></h2>
+  <div class="cols">
+    <div><b>Die Welt davor</b>Eine dunkle, abstrakte Ebene: spiegelnder Boden, Dunst, ein paar stumme Monolithen in der Ferne, feiner Staub. Kein Ort, kein Weg. Plötzlich erscheint das T: erst ein Lichtstrich, dann öffnet es sich.</div>
+    <div><b>Das Portal</b>Nur das T, ohne Sechseck. Es schwebt nicht, es steht auf dem Boden, damit man hindurchgehen kann. Durch die Öffnung sieht man schon die andere Welt, ihr Licht fällt auf den Boden davor.</div>
+    <div><b>Die Welt danach</b>Dieselben Formen, aber hell: weiße Monolithen, warmer Dunst, goldener Staub. Beim Scrollen fährt die Kamera zügig hindurch, dann erscheinen Menü und Überschrift.</div>
+  </div>
+</div></section>
+
+<script>if(location.protocol==="file:")addEventListener("DOMContentLoaded",()=>{document.getElementById("nofile").style.display="grid";document.getElementById("hint").style.display="none"});</script>
+<script type="module">
+import * as THREE from 'three';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+const camera=new THREE.PerspectiveCamera(42,1,0.03,400);
+
+/* ---------- T-Form (Einheiten: 1 = 10 Logo-Einheiten) ---------- */
+const TP=[[-1.4,0],[1.4,0],[1.4,5.4],[3.44,5.4],[2.4,7.2],[-2.4,7.2],[-3.44,5.4],[-1.4,5.4]];
+function shapeFrom(pts){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();return s;}
+function offset(pts,d){ // Gehrungs-Versatz nach außen (Polygon gegen den Uhrzeigersinn)
+  const n=pts.length,out=[];
+  for(let i=0;i<n;i++){const a=pts[(i-1+n)%n],p=pts[i],b=pts[(i+1)%n];
+    const e1=[p[0]-a[0],p[1]-a[1]],e2=[b[0]-p[0],b[1]-p[1]];
+    const l1=Math.hypot(...e1),l2=Math.hypot(...e2);
+    const n1=[e1[1]/l1,-e1[0]/l1],n2=[e2[1]/l2,-e2[0]/l2];
+    let m=[n1[0]+n2[0],n1[1]+n2[1]];const ml=Math.hypot(...m);m=[m[0]/ml,m[1]/ml];
+    const k=d/Math.max(.35,(m[0]*n1[0]+m[1]*n1[1]));out.push([p[0]+m[0]*k,p[1]+m[1]*k]);}
+  return out;}
+
+/* ---------- Welt B (danach, hell) ---------- */
+const sceneB=new THREE.Scene();
+sceneB.background=new THREE.Color('#d2cabd'); sceneB.fog=new THREE.FogExp2('#d6cec1',0.016);
+sceneB.add(new THREE.HemisphereLight('#fff6ea','#a9a193',1.5));
+const sunL=new THREE.DirectionalLight('#ffe2b8',2.2); sunL.position.set(0,8,-40); sceneB.add(sunL);
+/* ---------- Welt A (davor, dunkel) ---------- */
+const sceneA=new THREE.Scene();
+sceneA.background=new THREE.Color('#121922'); sceneA.fog=new THREE.FogExp2('#121922',0.03);
+sceneA.add(new THREE.HemisphereLight('#3a4a5e','#05070a',1.1));
+const rimA=new THREE.DirectionalLight('#8aa0b8',0.8); rimA.position.set(-20,12,-30); sceneA.add(rimA);
+const portalLight=new THREE.PointLight('#ffd9a6',0,40,1.4); portalLight.position.set(0,2.4,-0.6); sceneA.add(portalLight);
+const portalLight2=new THREE.PointLight('#ffe6c4',0,14,1.6); portalLight2.position.set(0,0.4,0.8); sceneA.add(portalLight2);
+
+function floor(scene,color,opacity){
+  const geo=new THREE.PlaneGeometry(400,400);
+  const refl=new Reflector(geo,{textureWidth:innerWidth*.4,textureHeight:innerHeight*.4,color:0x889099});
+  refl.rotation.x=-Math.PI/2; scene.add(refl);
+  const top=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.85,metalness:0,transparent:true,opacity}));
+  top.rotation.x=-Math.PI/2; top.position.y=0.004; scene.add(top);
+  return refl;
+}
+const reflA=floor(sceneA,'#0a0e13',0.9);
+const reflB=floor(sceneB,'#efe9df',0.80);
+
+// Monolithen: gleiche Anordnung in beiden Welten
+let seed=21; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const slabs=[]; for(let i=0;i<26;i++){
+  const ang=(rnd()-.5)*2.6, dist=22+rnd()*60;
+  const x=Math.sin(ang)*dist, z=-Math.cos(ang)*dist*0.9+ (rnd()<.35? 30+rnd()*25 : 0);
+  if(Math.abs(x)<7 && z>-45 && z<40) continue;
+  slabs.push({x,z,w:.5+rnd()*2.2,h:4+rnd()*14,d:.3+rnd()*.8,r:(rnd()-.5)*.8});
+}
+function addSlabs(scene,color,rough){
+  const m=new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.1});
+  slabs.forEach(s=>{const b=new THREE.Mesh(new THREE.BoxGeometry(s.w,s.h,s.d),m);b.position.set(s.x,s.h/2,s.z);b.rotation.y=s.r;scene.add(b);});
+}
+addSlabs(sceneA,'#0a0e13',.5);
+addSlabs(sceneB,'#ece7df',.6);
+
+// Sonne in Welt B
+function radialTex(stops){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:radialTex([[0,'rgba(255,255,250,1)'],[.12,'rgba(255,244,220,.95)'],[.35,'rgba(255,214,160,.35)'],[1,'rgba(255,200,140,0)']]),transparent:true,depthWrite:false,fog:false}));
+sun.material.color.setScalar(1.6); sun.position.set(0,5.5,-120); sun.scale.set(70,70,1); sceneB.add(sun);
+
+// Staub
+function dust(scene,color,size,count,op){
+  const g=new THREE.BufferGeometry(),p=new Float32Array(count*3);
+  for(let i=0;i<count;i++){p[i*3]=(rnd()-.5)*40;p[i*3+1]=rnd()*9;p[i*3+2]=(rnd()-.5)*50;}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({color,size,transparent:true,opacity:op,depthWrite:false,sizeAttenuation:true}));
+  scene.add(pts); return pts;
+}
+const dustA=dust(sceneA,'#9fb0c2',0.035,900,.55);
+const dustB=dust(sceneB,'#e9b877',0.04,700,.6);
+
+/* ---------- Portal ---------- */
+const rtB=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType});
+const portalMat=new THREE.ShaderMaterial({
+  uniforms:{tex:{value:rtB.texture},res:{value:new THREE.Vector2(1,1)},open:{value:0}},
+  vertexShader:`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tex;uniform vec2 res;uniform float open;
+    void main(){vec3 c=texture2D(tex,gl_FragCoord.xy/res).rgb; gl_FragColor=vec4(mix(vec3(1.6,1.45,1.25),c,open),1.);}`,
+  fog:false
+});
+const portal=new THREE.Group(); sceneA.add(portal);
+const pMesh=new THREE.Mesh(new THREE.ShapeGeometry(shapeFrom(TP)),portalMat); portal.add(pMesh);
+const rimShape=shapeFrom(offset(TP,0.055)); rimShape.holes.push(new THREE.Path(TP.map(p=>new THREE.Vector2(p[0],p[1]))));
+const rimMat=new THREE.MeshBasicMaterial({color:new THREE.Color(2.4,2.1,1.7),toneMapped:true,fog:false,side:THREE.DoubleSide,transparent:true});
+const rim=new THREE.Mesh(new THREE.ShapeGeometry(rimShape),rimMat); rim.position.z=0.002; portal.add(rim);
+// Lichtfleck auf dem Boden vor dem Portal
+const pool=new THREE.Mesh(new THREE.PlaneGeometry(5.5,13),new THREE.MeshBasicMaterial({map:radialTex([[0,'rgba(255,226,180,.55)'],[.4,'rgba(255,214,160,.18)'],[1,'rgba(255,200,140,0)']]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+pool.rotation.x=-Math.PI/2; pool.position.set(0,0.01,4.2); sceneA.add(pool);
+// Funken beim Erscheinen
+const sparkN=160,sparkGeo=new THREE.BufferGeometry(),sp=new Float32Array(sparkN*3),sv=[];
+for(let i=0;i<sparkN;i++){const k=Math.floor(rnd()*TP.length),a=TP[k],b=TP[(k+1)%TP.length],t=rnd();sp[i*3]=a[0]+(b[0]-a[0])*t;sp[i*3+1]=a[1]+(b[1]-a[1])*t;sp[i*3+2]=0;sv.push([(rnd()-.5)*.6,(rnd()-.2)*.6,(rnd())*.8]);}
+sparkGeo.setAttribute('position',new THREE.BufferAttribute(sp.slice(),3));
+const sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({color:new THREE.Color(2,1.7,1.2),size:.05,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+portal.add(sparks);
+
+/* ---------- Composer ---------- */
+const composer=new EffectComposer(renderer);
+const rp=new RenderPass(sceneA,camera); composer.addPass(rp);
+const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),0.45,0.6,0.9); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); composer.setSize(w,h);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+  const v=renderer.getDrawingBufferSize(new THREE.Vector2()); rtB.setSize(v.x,v.y); portalMat.uniforms.res.value.copy(v);
+  bloom.setSize(v.x,v.y);
+}
+addEventListener('resize',resize); resize();
+
+/* ---------- Ablauf ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scroller=document.getElementById('scroller'), hint=document.getElementById('hint');
+const navEls=[...document.querySelectorAll('.brand,.nav span,.cta,.headline span,.sub')], tag=document.getElementById('tag');
+let spawnT0=performance.now()/1000+0.4;
+document.getElementById('replay').onclick=()=>{scrollTo({top:0});spawnT0=performance.now()/1000+0.3;};
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), seg=(v,a,b)=>cl((v-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3);
+let camZ=34, inB=false, lastNow=null;
+function progress(){const r=scroller.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight));}
+
+function frame(nowMs){
+  const now=nowMs/1000, st=now-spawnT0, p=progress(); const dt=lastNow==null?0.016:Math.min(.25,now-lastNow); lastNow=now;
+  // Erscheinen: Lichtpunkt -> Strich -> T öffnet sich
+  const s1=eo(seg(st,0,.7)), s2=ease(seg(st,.7,1.6)), s3=seg(st,1.4,2.6);
+  portal.scale.set(Math.max(.012,s2), Math.max(.002,s1), 1);
+  portal.visible=st>0;
+  portalMat.uniforms.open.value=s3*0+ease(seg(st,1.0,2.4));
+  rimMat.opacity=cl(s1*1.2)*(1-.55*s3);
+  const flick=1+.06*Math.sin(now*7.3)*Math.sin(now*3.1);
+  portalLight.intensity=(s2*38+ (1-s3)*s1*20)*flick; portalLight2.intensity=s2*10;
+  pool.material.opacity=s2*.6;
+  // Funken
+  const sa=seg(st,.8,2.8); sparks.material.opacity=(1-sa)*cl(st*3)*.9;
+  const pos=sparkGeo.attributes.position.array; for(let i=0;i<sparkN;i++){pos[i*3]=sp[i*3]+sv[i][0]*sa*1.5;pos[i*3+1]=sp[i*3+1]+sv[i][1]*sa*1.5+sa*sa*.6;pos[i*3+2]=sv[i][2]*sa*1.2;} sparkGeo.attributes.position.needsUpdate=true;
+  // Kamera folgt dem Scrollen (zügig, gedämpft)
+  const target=34-44*ease(seg(p,0.02,0.62));
+  camZ += (target-camZ)*(reduce?1:1-Math.exp(-dt*5.5));
+  const sway=reduce?0:Math.sin(now*.35)*.08;
+  camera.position.set(sway, 1.65+Math.sin(now*.5)*.02, camZ);
+  camera.lookAt(sway*.5, 2.6-.9*seg(p,.35,.75), camZ-10);
+  // Staub treibt
+  dustA.rotation.y=now*.004; dustB.rotation.y=-now*.003; dustA.position.y=Math.sin(now*.2)*.15; dustB.position.y=Math.sin(now*.25)*.12;
+  // Welt wechseln, sobald die Kamera das Portal durchquert
+  const nowInB=camZ<0.0;
+  if(nowInB!==inB){inB=nowInB; rp.scene=inB?sceneB:sceneA; bloom.strength=inB?0.18:0.45; bloom.threshold=inB?0.97:0.9;}
+  if(!inB){renderer.setRenderTarget(rtB);renderer.render(sceneB,camera);renderer.setRenderTarget(null);}
+  composer.render();
+  // Oberfläche
+  hint.style.opacity=(st>2.4?1:0)*(1-seg(p,0,.06));
+  const m=seg(p,0.6,0.86);
+  navEls.forEach((el,i)=>{const k=eo(seg(m,i*0.07,i*0.07+0.42));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*14}px)`;});
+  tag.style.opacity=m;
+  window.dbg={camZ,p,inB};
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
