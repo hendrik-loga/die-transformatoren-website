@@ -21,7 +21,7 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 | S04 | Bundesweites Netzwerk aus Menschen, die Unternehmen bei Veränderung begleiten | `/` · Satz am Horizont (Zeile 2, Entscheidung 1); `/netzwerk` · kopf | × | U |
 | S05 | Gemeinsam mit deinem Team Struktur in den Wandel bringen | `/` · Standardinhalt; Gesprächsbaustein „Begrüßung“ | × | Ü |
 | S06 | Kennzahlen: 4 bis 7 Monate, bis zu 14.400 € gefördert | `/` · kennzahlen; `/inqa-foerderung` · foerderung | × | Ü (Quelle: INQA-Richtlinie, IN-2) |
-| S07 | „ohne Beratungstheater“ | `content/stil.md` · Haltungssatz; `/ueber-uns` · Haltung | × | U |
+| S07 | „ohne Beratungstheater“ | `/ueber-uns` · Haltung; zusätzlich als Stilregel in `content/stil.md` | × | U |
 | S08 | „Erstgespräch buchen“ (CTA) | alle Seiten · cta | × | Ü |
 | S09 | Schwerpunkt Nachfolge-Begleitung (Wissenstransfer, Führung, Bindung, Unternehmenswert) | `/leistungen/nachfolge` · kopf; `/mensch` · Themenliste | M | E |
 | S10 | Schwerpunkt Prozessoptimierung (weniger Verwaltung, papierloses Büro) | `/leistungen/prozessoptimierung` · kopf; `/organisation` · Themenliste | O | E |
@@ -39,7 +39,7 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 | S22 | Anzeichen 03: Digitalisierung auf halber Strecke | `/technologie` · anzeichen | T | Ü |
 | S23 | Anzeichen 04: Zeitverschwendung durch Overhead | `/organisation` · anzeichen | O | Ü |
 | S24 | Praxisbeispiele: „Kein Hochglanz, echte Projekte mit Zahlen“ | `/praxisbeispiele` · kopf; `/` · Abschnitt Praxisbeispiele | × | Ü |
-| S25 | Teaser Fall 1 (technischer Großhandel) | `/` · praxisbeispiel; `/organisation`, `/technologie` · praxisbeispiel | O, T | Ü |
+| S25 | Teaser Fall 1 (technischer Großhandel) | `/` · praxisbeispiel; `/organisation`, `/technologie` · praxisbeispiel | O, T, M | Ü |
 | S26 | Teaser Fall 2 (Messe- und Veranstaltungshaus) | `/` · praxisbeispiel; `/organisation`, `/technologie` · praxisbeispiel | O, T | Ü |
 | S27 | „Lass uns über eure Veränderung sprechen“ + Erstgespräch kostenlos, unverbindlich, ehrlich | alle Seiten · cta; `/kontakt` · erstgespraech | × | Ü |
 
@@ -53,9 +53,9 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 | A04 | Was in keinem Vertrag steht: Wissen in Köpfen, Schlüsselpersonen, neue Führung | `/leistungen/nachfolge` · anzeichen | M | Ü |
 | A05 | Vor, während, nach der Übergabe (Nachfolge-Readiness, Begleitung, Dranbleiben) | `/leistungen/nachfolge` · schritte | M | E |
 | A06 | Wir ersetzen weder Steuerberatung noch Anwalt, wir ergänzen sie | `/leistungen/nachfolge` · faq | M | Ü |
-| A07 | Drei Schwerpunkte, ein zusammenhängender Weg; Arbeit passt zu Menschen | `/organisation` · kopf, Einleitung | O | U |
+| A07 | Augenbraue „Digitalisierung & Prozesse“; Drei Schwerpunkte, ein zusammenhängender Weg; Arbeit passt zu Menschen; „Wo du einsteigst, hängt davon ab, wo es am meisten drückt“ | `/organisation` · kopf, Einleitung; `/technologie` · kopf (KI-Teil des Satzes) | O, T | U |
 | A08 | Prozessoptimierung: Verwaltung frisst Zeit, Fachkräfte knapp, Abläufe verschlanken | `/leistungen/prozessoptimierung` · kopf | O | Ü |
-| A09 | Einstieg papierloses Büro: klar umrissen, sichtbares Ergebnis, kein Mammutprojekt | `/leistungen/prozessoptimierung` · preis (Einstiegsformat) | O | E |
+| A09 | Einstieg papierloses Büro: klar umrissen, sichtbares Ergebnis, kein Mammutprojekt | `/leistungen/prozessoptimierung` · schritte (erster Schritt; kein Preis, die Quelle nennt keinen) | O | E |
 | A10 | KI: das Nützliche vom Lärm trennen, Stellen finden, an denen KI Arbeit abnimmt | `/leistungen/ki-implementierung` · kopf | T | Ü |
 | A11 | Befähigen statt Software verkaufen; Tool ohne Verständnis ist ein weiteres Abo | `/leistungen/ki-implementierung` · zitat; `/technologie` · Ansatz | T | Ü |
 | A12 | Wissensschätze: undokumentiertes Wissen geht mit der Person | `/leistungen/wissensschaetze` · anzeichen | O | Ü |
@@ -83,7 +83,7 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 | U13 | „Worauf du dich verlassen kannst“; keine Konzepte, die nach der Präsentation verschwinden | `/ueber-uns` · Versprechen, Einleitung | × | Ü |
 | U14 | Methodik: strukturiert, nicht starr (Analyse bis Umsetzung) | `/ueber-uns` · schritte; Feldseiten · Ansatz | × | Ü |
 | U15 | Erfahrung: aus der Praxis, nicht aus der Theorie | `/ueber-uns` · Versprechen | × | Ü |
-| U16 | Netzwerk-Modell: der passende Coach statt Zufallstreffer | `/ueber-uns` · Versprechen; `/netzwerk` | × | Ü |
+| U16 | Netzwerk-Modell: der passende Coach statt Zufallstreffer | `/ueber-uns` · Versprechen; `/netzwerk` · kopf | × | Ü |
 | U17 | Haltung: Befähigung statt fertiger Lösungen; mit euren Leuten | `/ueber-uns` · Versprechen; `/mensch` · Ansatz | × | Ü |
 | U18 | „Lern uns im Gespräch kennen“ + CTA Angebot | `/ueber-uns` · cta | × | U (Link „Zum Angebot“ → Feldübersicht) |
 
@@ -94,8 +94,8 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 | I01 | „80 % gefördert. 100 % Veränderung.“ | `/inqa-foerderung` · kopf | × | Ü |
 | I02 | Programm des BMAS, übernimmt 80 % der Kosten; meisten Mittelständler förderfähig | `/inqa-foerderung` · foerderung; alle Feldseiten · foerderung | × | Ü (Quelle, IN-2) |
 | I03 | INQA = Initiative Neue Qualität der Arbeit; KMU sollen sich Begleitung leisten können | `/inqa-foerderung` · Erklärung; `/wissen/was-ist-inqa` | × | E |
-| I04 | Alle unsere Coaches sind autorisiert | `/inqa-foerderung`; `/netzwerk` | × | Ü |
-| I05 | Drei Schritte: Erstgespräch, Förderung beantragen (Papierkram übernehmen wir), Coaching starten | `/inqa-foerderung` · schritte; `/kontakt` · erstgespraech | × | Ü |
+| I04 | Alle unsere Coaches sind autorisiert | `/inqa-foerderung` · voraussetzungen; `/netzwerk` · kopf | × | Ü |
+| I05 | Drei Schritte: Erstgespräch, Förderung beantragen (Papierkram übernehmen wir „zum größten Teil“, Einschränkung bleibt), Coaching starten | `/inqa-foerderung` · schritte; `/kontakt` · erstgespraech | × | Ü |
 | I06 | Bis zu zwölf Beratungstage über mehrere Monate | `/inqa-foerderung` · kennzahlen; Förderrechner | × | Ü (Quelle) |
 | I07 | Rollenkonzept (Betrieb 5 bis unter 250 Beschäftigte) | `/inqa-foerderung` · Rollen | × | Ü |
 | I08 | Rolle INQA-Coach | `/inqa-foerderung` · Rollen | × | Ü |
@@ -112,10 +112,10 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 | ID | Aussage (gekürzt) | Ziel | Feld | Aktion |
 |---|---|---|---|---|
 | C01 | „Was am Ende dabei herauskommt.“ Ausgangslage, Weg, Ergebnis; anonymisiert, Zahlen echt | `/praxisbeispiele` · kopf | × | Ü |
-| C02 | Teaser beider Fälle | `/praxisbeispiele` · Liste | O, T | Z (S25, S26) |
+| C02 | Teaser beider Fälle | `/praxisbeispiele` · Liste | O, T, M | Z (S25, S26) |
 | C03 | „Dein Fall ist anders? Genau darüber sprechen wir im Erstgespräch.“ | `/praxisbeispiele` · cta | × | Ü |
-| F1 | Fall technischer Großhandel, alle Abschnitte: Steckbrief (Branche, Größe, Region Niedersachsen, Dauer), Ausgangslage, Ziele, Arbeitsfelder (Markenpräsenz, Prozess, Regelwerk, Wissensdatenbank, eigene KI-Beratungslösung), Vorgehen in drei Phasen (Ziel, Vorgehen, Ergebnis, Erkenntnis), Ergebnisse (Kernprozess, 4.000 Dokumente, Regelwerk, GEO-Konzept, Entscheidung gegen ein Produkt), Erkenntnisse, FAQ | `/praxisbeispiele/ki-wissensdatenbank-technischer-grosshandel` · praxisbeispiel (vollständig, Abschnitt für Abschnitt) | O, T | Ü |
-| F2 | Fall Messe- und Veranstaltungshaus, alle Abschnitte: Steckbrief (~50 Beschäftigte, ~25 betroffen, Brandenburg, 12 Monate), Ausgangslage, Ziele, Arbeitsfelder (Reservierungslogik, CRM, Beschilderung, Werbedisplays, Controlling, Rechnungsfreigabe), Vorgehen in drei Phasen, Ergebnisse (ein System, Beteiligungsstruktur, Widerstände, ehrliche Grenze), Erkenntnisse, sechs FAQ | `/praxisbeispiele/silos-aufbrechen-messe-veranstaltungshaus` · praxisbeispiel | O, T, M | Ü (**fehlt im Repo**, siehe Befunde) |
+| F1 | Fall technischer Großhandel, alle Abschnitte: Steckbrief (Branche, Größe, Region Niedersachsen, Dauer, Förderung INQA-Coaching 80 %, INQA-Gestaltungsfeld „Produktionsmodell & Arbeitsorganisation“, Hinweis „keine Firmennamen auf Kundenwunsch“), Kennzahlen-Leiste der Ergebnisse („3 Teilprozesse“), Ausgangslage, Ziele, Arbeitsfelder (Markenpräsenz, Prozess, Regelwerk, Wissensdatenbank, eigene KI-Beratungslösung), Vorgehen in drei Phasen (Ziel, Vorgehen, Ergebnis, Erkenntnis), Ergebnisse (Kernprozess, 4.000 Dokumente, Regelwerk, GEO-Konzept, Entscheidung gegen ein Produkt), Erkenntnisse, FAQ, Abschluss „Klingt nach eurer Situation? Dann lass uns darüber sprechen.“ mit Erstgespräch-Text | `/praxisbeispiele/ki-wissensdatenbank-technischer-grosshandel` · praxisbeispiel (vollständig, Abschnitt für Abschnitt) | O, T | Ü |
+| F2 | Fall Messe- und Veranstaltungshaus, alle Abschnitte: Steckbrief (~50 Beschäftigte, ~25 betroffen, Brandenburg, 12 Monate, **Förderung: Landesförderprogramm Brandenburg zur Digitalisierung, kein INQA-Fall**, Hinweis „keine Firmennamen auf Kundenwunsch“), Kennzahlen-Leiste („6 / ~50 / 12 / 1 Beirat“), Ausgangslage, Ziele, Arbeitsfelder (Reservierungslogik, CRM, Beschilderung, Werbedisplays, Controlling, Rechnungsfreigabe), Vorgehen in drei Phasen, Ergebnisse (ein System, Beteiligungsstruktur, Widerstände, ehrliche Grenze), Erkenntnisse, sechs FAQ, Abschluss „Klingt nach eurer Situation? Dann lass uns darüber sprechen.“ mit Erstgespräch-Text | `/praxisbeispiele/silos-aufbrechen-messe-veranstaltungshaus` · praxisbeispiel | O, T, M | Ü (**fehlt im Repo**, siehe Befunde) |
 
 ## 6. Kontakt `/kontakt` (alt `kontakt.md`)
 
@@ -123,7 +123,7 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 |---|---|---|---|---|
 | K01 | „Der einfachste erste Schritt: ein Gespräch.“ Kein Verkaufsgespräch, keine Verpflichtung | `/kontakt` · kopf | × | Ü |
 | K02 | Unverbindlich, kostenfrei; Antwort meist binnen zwei Werktagen | `/kontakt` · erstgespraech; preis | × | Ü |
-| K03 | Direkt schreiben: info@dietransformatoren.de | `/kontakt`; Fußzeile; Impressum | × | Ü |
+| K03 | Direkt schreiben: info@dietransformatoren.de | `/kontakt` · kontaktwege; Fußzeile · kontakt; `/impressum` | × | Ü |
 | K04 | Formular Name, E-Mail, Telefon (optional), Anliegen | `/kontakt` · Formular mit Serverversand (Entscheidung 6) | × | U (statt Mailprogramm) |
 | K05 | Hinweis „Beim Absenden öffnet sich dein E-Mail-Programm“ | entfällt technisch, ersetzt durch Datenschutzhinweis zum Serverversand | × | U |
 | K06 | Ablauf: persönlich gelesen, Terminvorschlag, ca. 30 Minuten, Telefon oder Video | `/kontakt` · erstgespraech; Kalenderlink | × | E |
@@ -132,8 +132,8 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 
 | ID | Aussage | Ziel | Aktion |
 |---|---|---|---|
-| R01 | Impressum vollständig (GbR, Anschrift Bremen, Vertretung, Kontakt) | `/impressum` | Ü (rechtlich prüfen lassen) |
-| R02 | Datenschutzerklärung vollständig | `/datenschutz` | E (neu: Formularversand, Gespräch ohne Datenübertragung, keine Tracker) |
+| R01 | Impressum vollständig: Angaben (GbR, Anschrift Bremen, Vertretung), Kontakt, Verantwortlich nach § 18 Abs. 2 MStV, Streitschlichtung (OS-Plattform-Link, „nicht verpflichtet und nicht bereit“) | `/impressum` | Ü (rechtlich prüfen lassen; Quelle nennt „§ 5 TMG“, inzwischen DDG; OS-Plattform-Hinweis auf Aktualität prüfen) |
+| R02 | Datenschutzerklärung vollständig, alle sechs Abschnitte: 1 Verantwortlicher; 2 Allgemeine Hinweise (Vercel Web Analytics und Speed Insights nicht aktiviert); 3 Hosting Vercel (Logfiles, Auftragsverarbeitung, Data Privacy Framework, Standardvertragsklauseln, Unterauftragsverarbeiter); 4 Kontaktaufnahme per E-Mail; 5 Ihre Rechte; 6 Änderung | `/datenschutz` | E (neu: Formularversand, Gespräch ohne Datenübertragung, keine Tracker; **offener Platzhalter der Quelle: Speicherdauer der Server-Logfiles**, siehe Befunde) |
 | R03 | neu: Erklärung zur Barrierefreiheit | `/barrierefreiheit` | E |
 
 ## 8. Weiterleitungen alt → neu (301)
@@ -145,13 +145,16 @@ Felder: M = Mensch, O = Organisation, T = Technologie, × = Querschnitt.
 | `/angebot#prozessoptimierung` | `/leistungen/prozessoptimierung` | clientseitig |
 | `/angebot#ki-implementierung` | `/leistungen/ki-implementierung` | clientseitig |
 | `/angebot#wissensschaetze` | `/leistungen/wissensschaetze` | clientseitig |
+| `/angebot#digitalisierung` (falls vorhanden) | `/organisation` | clientseitig; Inhalt des Abschnitts (A07) liegt auf `/organisation`, nicht auf einer Themenseite |
 | `/cases` | `/praxisbeispiele` | |
 | `/cases/ki-wissensdatenbank-technischer-grosshandel` | `/praxisbeispiele/ki-wissensdatenbank-technischer-grosshandel` | |
 | `/cases/silos-aufbrechen-messe-veranstaltungshaus` | `/praxisbeispiele/silos-aufbrechen-messe-veranstaltungshaus` | Slug aus Abzug der Live-Seite, vor Umsetzung gegen die Live-Sitemap prüfen |
 | `/cases/:slug` | `/praxisbeispiele/:slug` | Muster für künftige Fälle |
-| `/inqa-foerderung`, `/ueber-uns`, `/kontakt`, `/impressum`, `/datenschutz` | unverändert | keine Weiterleitung nötig |
+| `/`, `/inqa-foerderung`, `/ueber-uns`, `/kontakt`, `/impressum`, `/datenschutz` | unverändert | keine Weiterleitung nötig |
 
-Umsetzung: `redirects()` in `next.config.ts` (permanent: true) plus Test, der jede Zeile dieser Tabelle prüft (WEB-1).
+Umsetzung: `redirects()` in `next.config.ts` (`statusCode: 301`, wie spec.md §3 vorgibt) plus Test, der jede Zeile dieser Tabelle prüft (WEB-1).
+
+**Bekannte Grenzen:** Die Anker-Namen (`#nachfolge`, `#prozessoptimierung`, `#ki-implementierung`, `#wissensschaetze`, `#digitalisierung`) gehen aus dem Textabzug nicht hervor; vor WEB-1 gegen die Live-Seite prüfen. Ohne JavaScript enden Anker-Aufrufe auf `/organisation`.
 
 ## 9. Befunde
 
@@ -160,6 +163,10 @@ Umsetzung: `redirects()` in `next.config.ts` (permanent: true) plus Test, der je
 3. **Gedankenstriche** stehen in fast jedem Absatz der alten Seite. Bei Übernahme werden sie aufgelöst (IN-2).
 4. **Zahlen mit Quellenbedarf:** 80 %, bis zu 14.400 €, 4 bis 7 Monate, bis zu 12 Beratungstage, 5 bis unter 250 Beschäftigte, „meistens verliert der Unternehmenswert“. Quellen werden in IN-2 im Feld `quelle` hinterlegt.
 5. **Superlative** („die effektivsten Berater“, „die stärksten Lösungspartner“) widersprechen dem Stil „ohne Hype“; Vorschlag für Neufassung in IN-2.
+6. **Fall 2 ist kein INQA-Fall.** Die Fallseite nennt als Förderung das Landesförderprogramm Brandenburg, behauptet aber im Fußtext, die Angaben stammen „aus der offiziellen INQA-Projektdokumentation“. Bei Übernahme den Fußtext **und den Abschluss-CTA** („ob ein gefördertes INQA-Coaching der richtige Weg ist“) korrigieren; Fall 2 nicht als INQA-Beispiel führen.
+7. **Datenschutz-Platzhalter:** Die alte Erklärung enthält „[Speicherdauer der Server-Logfiles ergänzen …]“. Wert beim Hoster erfragen (R02).
+8. **Fall 2, zweiter Widerspruch:** Steckbrief „Auf Wunsch unserer Kunden nennen wir keine Firmennamen“, die FAQ dagegen: Freigaben von Kunde und damaligem Projektpartner fehlen, die ausführende Gesellschaft wird aufgelöst. Frage an die PL: Darf Fall 2 in Wir-Form als Projekt der Transformatoren erscheinen?
+9. **14.400 € widersprüchlich:** Start sagt „gefördert bis zu 14.400 €“ (S06), FAQ Fall 1 „Projektvolumen maximal 14.400 Euro“ bei 80 % Förderung, also höchstens 11.520 € Zuschuss. In IN-2 mit Quelle klären und eine Formulierung festlegen.
 
 ## 10. Prüfsumme
 
