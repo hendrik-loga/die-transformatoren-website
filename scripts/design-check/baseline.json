@@ -1,0 +1,12 @@
+{
+  "hinweis": "Altlasten der bisherigen Seite (Stand 07.12.2026). Darf nur kleiner werden. Neue Seiten müssen ohne Eintrag bestehen.",
+  "altlasten": [
+    "src/components/layout/Header.tsx|symbol",
+    "page:angebot.html|etikett",
+    "page:cases/ki-wissensdatenbank-technischer-grosshandel.html|etikett",
+    "page:cases.html|etikett",
+    "page:index.html|etikett",
+    "page:inqa-foerderung.html|etikett",
+    "page:ueber-uns.html|etikett"
+  ]
+}
